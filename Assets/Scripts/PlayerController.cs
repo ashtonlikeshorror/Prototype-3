@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
+
 {
+    private Animator playerAnim;
     private Rigidbody playerRb; // declares rigidbody var
     public float jumpForce;
     public float gravityModifier;//declare a public variable to control the gravity in the scene
@@ -14,16 +16,18 @@ public class PlayerController : MonoBehaviour
     {
     playerRb = GetComponent<Rigidbody>(); //inititalizes the rigid body var
     Physics.gravity *= gravityModifier; 
+    playerAnim = GetComponent<Animator>();
     //update scene gravity
     }
 
     // Update is called once per frame
     void Update()
     {
-    if (Input.GetKeyDown(KeyCode.Space) && isOnGround) //check if player pressed space and isonground var = true
+    if (Input.GetKeyDown(KeyCode.Space) && isOnGround && !gameOver) //check if player pressed space and isonground var = true
     {
         playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);//makes player jump using force
         isOnGround = false;
+        playerAnim.SetTrigger("Jump_trig");
     }
     }
      private void OnCollisionEnter(Collision collision)
@@ -36,6 +40,8 @@ public class PlayerController : MonoBehaviour
         {
             gameOver = true;
             Debug.Log("Game Over!");
+            playerAnim.SetBool("Death_b", true);
+            playerAnim.SetInteger("DeathType_int", 1);
         }
     }
 }

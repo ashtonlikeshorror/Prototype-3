@@ -8,15 +8,20 @@ public class SpawnManager : MonoBehaviour
    private Vector3 spawnPos = new Vector3(25,0,0);
    private float startDelay = 2;
    private float repeatRate = 2;
+   private PlayerController PlayerController;
     // Start is called before the first frame update
     void Start()
     {
     InvokeRepeating("SpawnObstacle", startDelay, repeatRate);
+    PlayerController = GameObject.Find("Player").GetComponent<PlayerController>();
     }
 
     // Update is called once per frame
     void SpawnObstacle()
     {
-    Instantiate(obstaclePrefab, spawnPos, obstaclePrefab.transform.rotation);  
+        if(PlayerController.gameOver == false)
+     {
+       Instantiate(obstaclePrefab, spawnPos, obstaclePrefab.transform.rotation);  
+     }
     }
 }
