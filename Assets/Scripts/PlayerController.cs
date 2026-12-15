@@ -43,6 +43,7 @@ public class PlayerController : MonoBehaviour
         if(collision.gameObject.CompareTag("Ground"))
         {
         isOnGround = true;
+        dirtParticle.Stop();
         }
         else if (collision.gameObject.CompareTag("Obstacle"))
         {
